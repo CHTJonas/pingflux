@@ -29,6 +29,12 @@ func init() {
 		log.Println("WARNING: Running pingflux as root is strongly discouraged")
 		log.Println("WARNING: You should set the CAP_NET_RAW privilege instead")
 	}
+	for _, value := range os.Args[1:] {
+		if value == "-v" || value == "--version" {
+			fmt.Println("pingflux version", version)
+			os.Exit(0)
+		}
+	}
 }
 
 func main() {
